@@ -18,50 +18,44 @@ resource "postgresql_table" "providers" {
   }
 
   column {
-    name     = "first_name"
-    type     = "VARCHAR(100)"
-    null_able = false
-  }
-
-  column {
-    name     = "last_name"
-    type     = "VARCHAR(100)"
-    null_able = false
-  }
-
-  column {
     name     = "specialty"
     type     = "VARCHAR(100)"
-    null_able = false
+    null_able = true
   }
 
   column {
     name     = "license_number"
-    type     = "VARCHAR(50)"
-    null_able = false
-  }
-
-  column {
-    name     = "phone"
     type     = "VARCHAR(20)"
     null_able = true
   }
 
   column {
-    name     = "address"
-    type     = "TEXT"
-    null_able = true
-  }
-
-  column {
-    name     = "credentials"
-    type     = "JSONB"
+    name     = "qualification"
+    type     = "VARCHAR(100)"
     null_able = true
   }
 
   column {
     name     = "bio"
-    type     = "TEXT"
+    type     = "VARCHAR(2000)"
+    null_able = true
+  }
+
+  column {
+    name     = "years_of_experience"
+    type     = "INTEGER"
+    null_able = true
+  }
+
+  column {
+    name     = "office_address"
+    type     = "VARCHAR(500)"
+    null_able = true
+  }
+
+  column {
+    name     = "office_phone"
+    type     = "VARCHAR(20)"
     null_able = true
   }
 
@@ -93,7 +87,7 @@ resource "postgresql_table" "providers" {
   foreign_key {
     columns     = ["user_id"]
     references {
-      table  = postgresql_table.users.name
+      table  = postgresql_table.user_profiles.name
       column = "id"
     }
   }
