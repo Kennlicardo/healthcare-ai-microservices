@@ -89,10 +89,10 @@ public class GetPatientProfileResponse {
         private String patientNumber;
 
         @JsonProperty(PatientServiceConstants.JSON_FIELD_MEDICAL_HISTORY)
-        private Map<String, Object> medicalHistory;
+        private MedicalHistory medicalHistory;
 
         @JsonProperty(PatientServiceConstants.JSON_FIELD_ALLERGIES)
-        private Map<String, Object> allergies;
+        private Allergies allergies;
 
         @JsonProperty(PatientServiceConstants.JSON_FIELD_INSURANCE_PROVIDER)
         private String insuranceProvider;
