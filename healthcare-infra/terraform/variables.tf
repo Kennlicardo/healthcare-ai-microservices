@@ -13,7 +13,7 @@ variable "neon_port" {
 variable "neon_database" {
   description = "Neon database name"
   type        = string
-  default     = "medconnect-healthcase"
+  default     = "medconnect-healthcare"
 }
 
 variable "neon_username" {
@@ -26,3 +26,5 @@ variable "neon_password" {
   type        = string
   sensitive   = true
 }
+
+# Note: neon_api_key removed - we're using direct psql connection instead of Neon provider
