@@ -17,7 +17,9 @@ public abstract class BaseIT {
         // GATEWAY_URL=http://163.192.46.25:8080
         // RestAssured.baseURI = System.getProperty("gateway.url", "http://localhost:8080");
         // GCP - GKE 8.229.162.35:8080 
-        RestAssured.baseURI = System.getProperty("gateway.url", "http://localhost:8080");
+        // DO - K8S: 134.199.141.92
+        // RestAssured.baseURI = System.getProperty("gateway.url", "http://161.35.230.102:8080");
+        RestAssured.baseURI = System.getProperty("gateway.url", "http://134.199.141.92:8080");
     }
 
     /**

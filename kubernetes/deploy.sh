@@ -160,19 +160,34 @@ _apply_daemonset() {
 
 # ── get kubectl credentials from Pulumi stack ────────────────────────────────
 get_credentials() {
-    local region cluster zone
-    region=$(cd "$PULUMI_DIR" && pulumi stack output "clusterRegions" --json 2>/dev/null | jq -r '.[0]') \
-        || error "Cannot read clusterRegions — run 'pulumi up' first in kubernetes/pulumi/"
-    cluster=$(cd "$PULUMI_DIR" && pulumi stack output "clusterName-${region}" 2>/dev/null)
-    zone=$(cd "$PULUMI_DIR" && pulumi stack output "clusterZone-${region}" 2>/dev/null)
-    gcloud container clusters get-credentials "$cluster" \
-        --zone "$zone" --project "$PROJECT_ID" --quiet
-    success "kubectl context set to $cluster"
+    [[ -n "$K8S_CLUSTER_NAME" ]] || error "K8S_CLUSTER_NAME not set in .env"
+    [[ -n "$K8S_PROVIDER" ]] || error "K8S_PROVIDER not set in .env"
+
+    case "$K8S_PROVIDER" in
+        digitalocean)
+            command -v doctl >/dev/null 2>&1 || error "doctl not found — brew install doctl"
+            doctl kubernetes cluster kubeconfig save "$K8S_CLUSTER_NAME"
+            success "kubectl context set to $K8S_CLUSTER_NAME (DigitalOcean)"
+            ;;
+        gcp)
+            command -v gcloud >/dev/null 2>&1 || error "gcloud not found"
+            [[ -n "$K8S_ZONE" ]] || error "K8S_ZONE not set for GCP"
+            gcloud container clusters get-credentials "$K8S_CLUSTER_NAME" \
+                --zone "$K8S_ZONE" --project "$PROJECT_ID" --quiet
+            success "kubectl context set to $K8S_CLUSTER_NAME (GCP)"
+            ;;
+        *)
+            error "Unknown K8S_PROVIDER: $K8S_PROVIDER"
+            ;;
+    esac
 }
 
 # ── main ──────────────────────────────────────────────────────────────────────
 main() {
     local cmd="${1:-all}"
+
+    # Load environment variables before any command
+    load_env
 
     command -v kubectl >/dev/null 2>&1 || error "kubectl not found"
     command -v jq     >/dev/null 2>&1 || error "jq not found — brew install jq"
